@@ -1,0 +1,36 @@
+
+name: MIROFISH Backend - Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify-backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verificar estructura
+        run: |
+          echo "Verificando archivos de MIROFISH..."
+          ls -la
+          echo "Python:"
+          python --version
+
+      - name: Verificar dependencias
+        run: |
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            echo "No se encontró requirements.txt"
+          fi
+
+      - name: Finalizar
+        run: echo "Verificación del backend completada."
