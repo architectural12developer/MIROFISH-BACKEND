@@ -34,3 +34,4 @@ jobs:
 
       - name: Finalizar
         run: echo "Verificación del backend completada."
+concurrency: 
